@@ -1,0 +1,7 @@
+anthropic
+openai
+tavily-python
+requests
+beautifulsoup4
+weasyprint
+python-dotenv

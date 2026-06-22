@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    /* ── Base ── */
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 8pt;
+        color: #94A3B8;
+        font-family: Helvetica, Arial, sans-serif;
+      }
+    }
+
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      color: #334155;
+      background-color: #F8FAFC;
+      line-height: 1.25;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Cover Page ── */
+    .cover-page {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 257mm;
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 20mm 15mm;
+      box-sizing: border-box;
+    }
+    .cover-logo img {
+      height: 50px;
+    }
+    .cover-body {
+      margin-top: auto;
+    }
+    .cover-label {
+      font-size: 10pt;
+      color: #0EA5E9;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .cover-title {
+      font-size: 28pt;
+      font-weight: bold;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .cover-subtitle {
+      font-size: 12pt;
+      color: #94A3B8;
+      margin-bottom: 8px;
+    }
+    .cover-meta {
+      font-size: 9pt;
+      color: #64748B;
+      margin-top: 30px;
+      border-top: 1px solid #334155;
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cover-accent-bar {
+      width: 60px;
+      height: 4px;
+      background-color: #0EA5E9;
+      margin-bottom: 20px;
+    }
+
+    /* ── Section headings ── */
+    h1 {
+      font-size: 24pt;
+      font-weight: bold;
+      color: #1E293B;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 16pt;
+      font-weight: bold;
+      color: #0EA5E9;
+      border-left: 4px solid #1E293B;
+      padding-left: 8px;
+      margin-top: 25px;
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Executive Summary box ── */
+    .exec-summary {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      border-left: 5px solid #0EA5E9;
+      padding: 15px 18px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+
+    /* ── Info cards ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #0EA5E9;
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .card-label {
+      font-size: 8pt;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .card-value {
+      font-size: 10pt;
+      color: #1E293B;
+      font-weight: bold;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px 0;
+      font-size: 9pt;
+    }
+    th {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: bold;
+    }
+    td {
+      border: 1px solid #E2E8F0;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background-color: #F1F5F9;
+    }
+
+    /* ── Threat badges ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 8pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .badge-high   { background-color: #FEE2E2; color: #991B1B; }
+    .badge-medium { background-color: #FEF3C7; color: #92400E; }
+    .badge-low    { background-color: #DCFCE7; color: #166534; }
+
+    /* ── Opportunity cards ── */
+    .opportunity-card {
+      border-left: 4px solid #F59E0B;
+      background-color: #FFFBEB;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 0 4px 4px 0;
+    }
+    .opportunity-title {
+      font-weight: bold;
+      color: #1E293B;
+      margin-bottom: 4px;
+    }
+    .opportunity-action {
+      color: #334155;
+      font-size: 9pt;
+    }
+
+    /* ── Recommendation cards ── */
+    .rec-card {
+      border-left: 4px solid #0EA5E9;
+      background-color: #F0F9FF;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 0 4px 4px 0;
+    }
+    .rec-title {
+      font-weight: bold;
+      color: #1E293B;
+      margin-bottom: 4px;
+    }
+    .rec-meta {
+      font-size: 8pt;
+      color: #0EA5E9;
+      margin-bottom: 4px;
+    }
+    .rec-body {
+      font-size: 9pt;
+      color: #334155;
+    }
+
+    /* ── Competitor profile block ── */
+    .competitor-block {
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+    .competitor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 10px;
+    }
+    .competitor-name {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #1E293B;
+    }
+    .competitor-url {
+      font-size: 8pt;
+      color: #0EA5E9;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .tag {
+      background-color: #E2E8F0;
+      color: #334155;
+      font-size: 7.5pt;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    /* ── Lists ── */
+    ul {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+    .check::before { content: "✓ "; color: #16A34A; font-weight: bold; }
+    .cross::before { content: "✗ "; color: #DC2626; font-weight: bold; }
+
+    /* ── Page break utility ── */
+    .page-break { page-break-before: always; }
+
+    /* ── Section header strip ── */
+    .section-strip {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 8px 12px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      font-size: 11pt;
+      font-weight: bold;
+    }
+    .section-strip span {
+      color: #0EA5E9;
+      margin-right: 8px;
+    }
+
+    /* ── Footer ── */
+    .report-footer {
+      margin-top: 40px;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 10px;
+      font-size: 8pt;
+      color: #94A3B8;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ── Positioning box ── */
+    .positioning-box {
+      border: 2px solid #0EA5E9;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 15px 0;
+      text-align: center;
+    }
+    .positioning-box .pos-label {
+      font-size: 8pt;
+      color: #0EA5E9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .positioning-box .pos-text {
+      font-size: 13pt;
+      font-weight: bold;
+      color: #1E293B;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-logo">
+    <img src="{{ LOGO_PATH }}" alt="NovaTech Solutions">
+  </div>
+  <div class="cover-body">
+    <div class="cover-accent-bar"></div>
+    <div class="cover-label">Market Intelligence Report</div>
+    <div class="cover-title">Competitor Analysis<br>&amp; Strategic Insights</div>
+    <div class="cover-subtitle">{{ COMPANY_NAME }}</div>
+    <div class="cover-subtitle" style="font-size:10pt;">Industry: {{ INDUSTRY }}</div>
+    <div class="cover-meta">
+      <span>Generated: {{ REPORT_DATE }}</span>
+      <span>Competitors Analyzed: {{ COMPETITOR_COUNT }}</span>
+      <span>Confidential</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 1: EXECUTIVE SUMMARY
+══════════════════════════════════════════ -->
+<div class="section-strip"><span>01</span> Executive Summary</div>
+<div class="exec-summary">{{ EXECUTIVE_SUMMARY }}</div>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-label">Company</div>
+    <div class="card-value">{{ COMPANY_NAME }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Industry</div>
+    <div class="card-value">{{ INDUSTRY }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Target Market</div>
+    <div class="card-value">{{ TARGET_MARKET }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Geography</div>
+    <div class="card-value">{{ GEOGRAPHY }}</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2: MARKET TRENDS
+══════════════════════════════════════════ -->
+<div class="section-strip"><span>02</span> Market Trends</div>
+<ul>{{ MARKET_TRENDS_HTML }}</ul>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3: COMPETITOR OVERVIEW TABLE
+══════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-strip"><span>03</span> Competitor Overview</div>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Competitor</th>
+      <th>Target Audience</th>
+      <th>Pricing Model</th>
+      <th>Threat Level</th>
+    </tr>
+  </thead>
+  <tbody>{{ COMPETITORS_TABLE_ROWS }}</tbody>
+</table>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4: DETAILED COMPETITOR PROFILES
+══════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-strip"><span>04</span> Detailed Competitor Profiles</div>
+{{ COMPETITOR_PROFILES_HTML }}
+
+<!-- ══════════════════════════════════════════
+     SECTION 5: GAP ANALYSIS & OPPORTUNITIES
+══════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-strip"><span>05</span> Gap Analysis &amp; Opportunities</div>
+{{ OPPORTUNITIES_HTML }}
+
+<!-- ══════════════════════════════════════════
+     SECTION 6: AREAS TO IMPROVE
+══════════════════════════════════════════ -->
+<h2>Areas to Improve</h2>
+<table>
+  <thead>
+    <tr><th>Area</th><th>Evidence from Market</th><th>Action</th></tr>
+  </thead>
+  <tbody>{{ IMPROVEMENTS_TABLE_ROWS }}</tbody>
+</table>
+
+<!-- ══════════════════════════════════════════
+     SECTION 7: STRATEGIC RECOMMENDATIONS
+══════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-strip"><span>06</span> Strategic Recommendations</div>
+{{ RECOMMENDATIONS_HTML }}
+
+<!-- ══════════════════════════════════════════
+     SECTION 8: RECOMMENDED POSITIONING
+══════════════════════════════════════════ -->
+<h2>Recommended Market Positioning</h2>
+<div class="positioning-box">
+  <div class="pos-label">Suggested Positioning Statement</div>
+  <div class="pos-text">{{ POSITIONING_STATEMENT }}</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 9: MONITORING PRIORITIES
+══════════════════════════════════════════ -->
+<h2>Monitoring Priorities</h2>
+<ul>{{ MONITORING_HTML }}</ul>
+
+<!-- Footer -->
+<div class="report-footer">
+  <span>&copy; {{ REPORT_YEAR }} {{ COMPANY_NAME }}. Confidential.</span>
+  <span>Automate the Present, Scale the Future.</span>
+</div>
+
+</body>
+</html>
